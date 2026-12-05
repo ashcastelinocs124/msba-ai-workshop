@@ -1,0 +1,71 @@
+<div class="wk-widget" id="w-pat" style="background:#fff">
+  <div class="wk-title"><span aria-hidden="true">/// </span>One agent or a team? Deere, Caterpillar and NVIDIA for one client</div>
+  <fieldset class="seg-set"><legend>Pattern</legend><span class="seg">
+    <label><input type="radio" name="w-pat-p" value="single" checked>One agent</label>
+    <label><input type="radio" name="w-pat-p" value="orch">Orchestrator and workers</label>
+    <label><input type="radio" name="w-pat-p" value="pipe">Generator and critic</label>
+    <label><input type="radio" name="w-pat-p" value="par">Parallel coders</label></span></fieldset>
+  <div class="lane"><span class="pic" aria-hidden="true"></span><span class="vh alt"></span></div>
+  <div class="stats"><div><small>Model calls</small><b class="calls"></b></div><div><small>Tokens read</small><b class="toks"></b></div><div><small>Minutes, end to end</small><b class="mins"></b></div><div><small>Caught the wrong figure?</small><b class="caught"></b></div></div>
+  <div class="say" aria-live="polite"></div>
+  <div class="note">Calls and tokens for the first three patterns come from <code>compare_patterns()</code> in coding.py on the mock model (tokens are estimates: words × 1.3), with the same copying slip in every draft. The parallel-coders row and all the minutes are illustrative.</div>
+  <style>
+    #w-pat .seg-set { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border: 0; margin: 0 0 12px; padding: 0; min-width: 0; font-size: 13px; }
+    #w-pat legend { float: left; width: auto; font: 600 13px system-ui, sans-serif; color: #1f2430; margin: 0 4px 0 0; padding: 0; }
+    #w-pat .seg { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    #w-pat .seg label { position: relative; font: 600 12px system-ui, sans-serif; border: 1px solid var(--wk-navy); color: var(--wk-navy); background: #fff; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+    #w-pat .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    #w-pat .seg label:has(input:checked) { background: #b54200; border-color: #b54200; color: #fff; }
+    #w-pat .seg label:has(input:focus-visible) { outline: 3px solid var(--wk-orange); outline-offset: 2px; }
+    #w-pat .lane { border: 1px solid var(--wk-line); border-radius: 8px; padding: 12px; min-height: 96px; background: #fff; line-height: 2.2; font-size: 13px; }
+    #w-pat .box { display: inline-block; border: 2px solid var(--wk-navy); border-radius: 8px; padding: 2px 8px; margin: 2px; font-size: 12px; line-height: 1.5; background: #fff; }
+    #w-pat .box.o { border-color: #b54200; background: #fff7f0; }
+    #w-pat .box.p { border-color: #1b6b35; background: #eef8f1; }
+    #w-pat .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #w-pat .arrow { color: var(--wk-muted); font-weight: 700; margin: 0 2px; }
+    #w-pat .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    #w-pat .stats div { border: 1px solid var(--wk-line); border-radius: 10px; padding: 8px 12px; background: #fff; }
+    #w-pat .stats small { display: block; font-size: 11px; color: var(--wk-muted); }
+    #w-pat .stats b { font: 700 18px ui-monospace, Menlo, monospace; color: var(--wk-navy); }
+    #w-pat .say { margin-top: 10px; border-left: 4px solid var(--wk-orange); background: #fff8f3; border-radius: 6px; padding: 9px 12px; font-size: 14px; line-height: 1.5; }
+    #w-pat .note { margin-top: 8px; font-size: 11.5px; color: var(--wk-muted); line-height: 1.45; }
+    @media (forced-colors: active) { #w-pat .seg label:has(input:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } }
+    @media (max-width: 640px) { #w-pat .stats { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script>
+(function () {
+  var P = document.getElementById("w-pat");
+  var A = "<span class=arrow aria-hidden=true>→</span>";
+  // Calls and tokens copied from coding.compare_patterns(); keep in step. Minutes and the last row are illustrative.
+  var D = {
+    single: {pic: "<span class='box'>Agent</span>" + A + " looks up Deere, Caterpillar and NVIDIA in turn, then drafts " + A + "<span class='box p'>Priya</span>",
+             alt: "One agent looks up Deere, Caterpillar and NVIDIA in turn, drafts the note and hands it to Priya.",
+             c: "4", t: "2,018", m: "2.0", k: "No",
+             s: "One desk holds everything, so it is simple and cheapest. The copying slip goes straight to Priya."},
+    orch:   {pic: "<span class='box o'>Orchestrator</span>" + A + "<span class='box'>Worker · Deere</span><span class='box'>Worker · Caterpillar</span><span class='box'>Worker · NVIDIA</span>" + A + " three one-line notes " + A + "<span class='box p'>Priya</span>",
+             alt: "An orchestrator sends Deere, Caterpillar and NVIDIA to three workers, combines their three one-line notes and hands the draft to Priya.",
+             c: "8", t: "2,937", m: "0.9", k: "No",
+             s: "More calls and tokens, but the workers run at the same time, so it finishes sooner. Each worker starts with a clean desk and sees only its own company. The slip still gets through."},
+    pipe:   {pic: "<span class='box'>Writer</span>" + A + "<span class='box o'>Critic</span> checks every figure against the records " + A + "<span class='box p'>Priya</span>",
+             alt: "A writer drafts the note, a critic checks every figure against the records, and only then does it go to Priya.",
+             c: "5", t: "2,071", m: "2.4", k: "Yes",
+             s: "One extra call, and the slip was caught. The critic found \"NVIDIA grew 85.0%\"; the records say 58.0%."},
+    par:    {pic: "<span class='box o'>Lead</span>" + A + "<span class='box'>Coder A · metrics.py</span><span class='box'>Coder B · charts.py</span>" + A + " two branches, two reviews " + A + "<span class='box p'>a person merges</span>",
+             alt: "A lead agent gives metrics.py to coder A and charts.py to coder B; each works on its own branch, each branch is reviewed, and a person merges.",
+             c: "14", t: "18,400", m: "6.0", k: "Tests",
+             s: "Parallel coders (illustrative): two coding agents, each on its own copy of the code and its own branch, each running a loop like section 9.2's. The rule: one writer per file, and a person merges."}};
+  function draw() {
+    var x = D[P.querySelector("input[name=w-pat-p]:checked").value];
+    P.querySelector(".pic").innerHTML = x.pic;
+    P.querySelector(".calls").textContent = x.c;
+    P.querySelector(".toks").textContent = x.t;
+    P.querySelector(".mins").textContent = x.m;
+    P.querySelector(".caught").textContent = x.k;
+    P.querySelector(".alt").textContent = x.alt;
+    P.querySelector(".say").textContent = x.c + " model calls, " + x.t + " tokens, " + x.m + " minutes; caught the wrong figure: " + x.k + ". " + x.s;
+  }
+  P.querySelectorAll("input[name=w-pat-p]").forEach(function (r) { r.addEventListener("change", draw); });
+  draw();
+})();
+  </script>
+</div>

@@ -60,6 +60,14 @@ parts:
           - file: ch06-for-reference
       - file: ch07-ml-agents-or-neither
       - file: ch08-agent-systems
+      - file: ch09-coding-agents
+        sections:
+          - file: ch09-what-is-a-coding-agent
+          - file: ch09-how-coding-agents-work
+          - file: ch09-skills-and-mcp
+          - file: ch09-multi-agent-systems
+          - file: ch09-choosing-a-coding-agent
+          - file: ch09-working-with-coding-agents
   - caption: Part IV · Finance
     chapters:
-      - file: ch09-markets-and-ai
+      - file: ch10-markets-and-ai

@@ -159,7 +159,7 @@ print(f"one agent, real filings    {desk + 1800 * len(results):>6} tokens   (abo
 
 The book's records are a dozen tokens each, so on them the saving is small. Real lookups return pages, and that is where a sub-agent earns its keep.
 
-**What it costs.** More model calls: in the widget, nine instead of five. A sub-agent sees none of the lead's desk, not the client card, not the rules, not the earlier turns, unless code hands them over, so choosing what to pass down is context engineering again. And a one-line note can drop a detail the lead turns out to need. Sub-agents are worth it when the pieces are independent and each one reads a lot; chapter 6 runs many agents at once.
+**What it costs.** More model calls: in the widget, nine instead of five. A sub-agent sees none of the lead's desk, not the client card, not the rules, not the earlier turns, unless code hands them over, so choosing what to pass down is context engineering again. And a one-line note can drop a detail the lead turns out to need. Sub-agents are worth it when the pieces are independent and each one reads a lot; [section 9.4](ch09-multi-agent-systems.md) runs teams of agents and counts what they cost.
 
 ```{raw} html
 <div class="wk-lcp" data-spot="ch02-context" data-label="2.2 Context Engineering · after §2.2.3 (slides 53–75)"></div>

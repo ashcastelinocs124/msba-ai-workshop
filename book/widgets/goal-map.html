@@ -1,6 +1,6 @@
 <div class="wk-widget wk-goal" style="background:#fff">
   <div class="wk-title">/// Toward the goal</div>
-  <div class="gm-wrap"><svg class="gm" viewBox="0 0 745 300" role="img" aria-label="Chapters 0 to 9 as steps toward the firm's goal: an agent lane and a machine-learning lane merge, then lead to an automated research workflow a person signs off"></svg></div>
+  <div class="gm-wrap"><svg class="gm" viewBox="0 0 745 300" role="img" aria-label="Chapters 0 to 10 as steps toward the firm's goal: an agent lane and a machine-learning lane merge, then lead to an automated research workflow a person signs off"></svg></div>
   <div class="gm-detail" aria-live="polite"></div>
   <style>
     .wk-goal .gm-wrap{overflow-x:auto}
@@ -33,9 +33,10 @@
       6: [450, 130, "Self-learning", "The improvement. Agents run in a harness that scores each attempt, keep what worked in memory, adapt from feedback, and are measured on whether they really get better.", "Deciding what counts as better, and whether a lesson the agent saved is true."],
       7: [610, 70, "Choose the tool", "The routing. Each request goes to an agent, a model, a SQL query, or a person, by a written rule.", "The call on what is automated at all."],
       8: [610, 240, "Production", "The harness. The agents and models run every day with budgets, traces, evaluation sets, injection guards, and an approval queue.", "Approval gates are built into the system, and Elena can read every log."],
-      9: [455, 240, "Markets & AI", "The domain and the whole workflow. The same tools are pointed at market data and the AI value chain: data is gathered, the agent drafts, a model tests the signal, and a note reaches the analyst ready to sign.", "The investment view. The analyst decides and signs; software gathers, extracts and tests."],
+      9: [455, 240, "Coding agents", "The code behind the workflow. A coding agent fixes and extends the firm's own pipeline: it runs the tests, edits the code and proposes a change, inside a sandbox; teams of agents split work too big for one.", "Reading every diff and merging it. Agents propose changes; a person decides what ships."],
+      10: [300, 240, "Markets & AI", "The domain and the whole workflow. The same tools are pointed at market data and the AI value chain: data is gathered, the agent drafts, a model tests the signal, and a note reaches the analyst ready to sign.", "The investment view. The analyst decides and signs; software gathers, extracts and tests."],
     };
-    const E = [[0,1],[0,4],[1,2],[2,3],[4,5],[5,6],[3,7],[6,7],[7,8],[8,9]];
+    const E = [[0,1],[0,4],[1,2],[2,3],[4,5],[5,6],[3,7],[6,7],[7,8],[8,9],[9,10]];
     const W = 130, H = 46, ns = "http://www.w3.org/2000/svg";
     const el = (t, a, p = svg) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
     const defs = el("defs", {}), mk = el("marker", {id: "gm-arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto"}, defs);
@@ -46,7 +47,7 @@
       el("path", {d: `M${sx},${sy} C${mx},${sy} ${mx},${ey} ${ex},${ey}`});
     };
     for (const [a, b] of E) link(N[a], N[b]);
-    el("path", {d: `M455,263 L272,263`});  // chapter 9 → the goal box
+    el("path", {d: `M300,263 L272,263`});  // chapter 10 → the goal box
     el("text", {x: 150, y: 10, class: "lane"}).textContent = "Agent";
     el("text", {x: 150, y: 192, class: "lane"}).textContent = "Learning";
     el("text", {x: 610, y: 62, class: "lane"}).textContent = "Together";
@@ -56,7 +57,7 @@
     el("text", {x: 185, y: 258, "text-anchor": "middle", style: "font-size:13.5px;font-weight:700"}, g).textContent = "Goal";
     el("text", {x: 185, y: 277, "text-anchor": "middle", style: "font-size:12px"}, g).textContent = "a person signs off";
     // Which chapter is this page? None (the firm page) → nothing highlighted.
-    const m = location.pathname.match(/ch0(\d)-/), here = m ? +m[1] : -1;
+    const m = location.pathname.match(/ch(\d\d)-/), here = m ? +m[1] : -1;
     const nodes = {};
     for (const k in N) {
       const [x, y, label] = N[k], i = +k;

@@ -1,0 +1,85 @@
+<div class="wk-widget" id="w-cva" style="background:#fff">
+  <div class="wk-title"><span aria-hidden="true">/// </span>Chatbot or coding agent · the same failing test</div>
+  <div class="ctrl">
+    <button type="button" class="primary next">Next step <span aria-hidden="true">▸</span></button>
+    <button type="button" class="reset">Start over</button>
+  </div>
+  <div class="cols">
+    <div class="pane"><h4>Chatbot</h4><ol class="list l1"></ol></div>
+    <div class="pane"><h4>Coding agent</h4><ol class="list l2"></ol></div>
+  </div>
+  <div class="read"><div><small>Steps you did by hand, chatbot</small><b class="n1">0</b></div><div><small>Steps you did by hand, coding agent</small><b class="n2">0</b></div></div>
+  <div class="say" aria-live="polite"></div>
+  <div class="note">Illustrative. The agent's steps are the six turns <code>coding_agent()</code> runs in section 9.2. The chatbot can't see metrics.py, so its first guess forgets to multiply by 100.</div>
+  <style>
+    #w-cva .ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; font-size: 13px; }
+    #w-cva button:focus-visible { outline: 3px solid var(--wk-orange); outline-offset: 2px; }
+    #w-cva button:disabled { opacity: .45; cursor: default; }
+    #w-cva .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #w-cva .pane { border: 1px solid var(--wk-line); border-radius: 8px; padding: 8px 10px; background: #fff; min-height: 150px; }
+    #w-cva h4 { margin: 0 0 6px; font: 700 13px system-ui, sans-serif; color: var(--wk-navy); }
+    #w-cva .list { margin: 0; padding-left: 22px; font-size: 13px; line-height: 1.45; }
+    #w-cva .list li { margin: 0 0 5px; }
+    #w-cva .who { display: inline-block; min-width: 52px; font: 700 10px ui-monospace, Menlo, monospace; border-radius: 6px; padding: 0 5px; margin-right: 2px; }
+    #w-cva .who.you { background: #b54200; color: #fff; }
+    #w-cva .who.it { background: #13294b; color: #fff; }
+    #w-cva .bad { color: #b42318; font-weight: 600; }
+    #w-cva .ok { color: #1b6b35; font-weight: 600; }
+    #w-cva .read { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    #w-cva .read div { border: 1px solid var(--wk-line); border-radius: 10px; padding: 8px 12px; background: #fff; }
+    #w-cva .read small { display: block; font-size: 11px; color: var(--wk-muted); }
+    #w-cva .read b { font: 700 18px ui-monospace, Menlo, monospace; color: var(--wk-navy); }
+    #w-cva .say { margin-top: 10px; border-left: 4px solid var(--wk-orange); background: #fff8f3; border-radius: 6px; padding: 9px 12px; font-size: 14px; line-height: 1.5; }
+    #w-cva .note { margin-top: 8px; font-size: 11.5px; color: var(--wk-muted); line-height: 1.45; }
+    @media (max-width: 640px) { #w-cva .cols, #w-cva .read { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+(function () {
+  var root = document.getElementById("w-cva");
+  var next = root.querySelector(".next"), reset = root.querySelector(".reset"), say = root.querySelector(".say");
+  var l1 = root.querySelector(".l1"), l2 = root.querySelector(".l2"), n1 = root.querySelector(".n1"), n2 = root.querySelector(".n2");
+  // [who, text] per step; "you" steps are done by a person. Each step adds one row to each column.
+  var CHAT = [["you", "paste the failing test into the chat"],
+              ["it", "suggests a new growth() line. It can't see metrics.py, so it guesses"],
+              ["you", "copy the line into metrics.py and run the tests: <span class=bad>1 failed</span>, expected 6.4, got 0.1"],
+              ["you", "paste the new error back into the chat"],
+              ["it", "suggests a corrected line, now multiplied by 100"],
+              ["you", "copy it in and run the tests again: <span class=ok>2 passed</span>"],
+              ["you", "check the change and save it"]];
+  var AGENT = [["you", "assign the task: fix the failing test"],
+               ["it", "runs the tests: <span class=bad>1 failed</span>, expected 6.4, got 6.0"],
+               ["it", "searches the code for \"def growth\": metrics.py, line 3"],
+               ["it", "reads metrics.py, lines 1 to 6"],
+               ["it", "edits one line: \"/ new\" becomes \"/ old\""],
+               ["it", "runs the tests: <span class=ok>2 passed</span>"],
+               ["you", "review the proposed change"]];
+  var i = 0;
+  function row(list, s) {
+    var li = document.createElement("li");
+    li.innerHTML = "<span class='who " + s[0] + "'>" + (s[0] === "you" ? "You" : "It") + "</span> " + s[1];
+    list.appendChild(li);
+  }
+  function count(steps) { var n = 0; for (var k = 0; k < i; k++) if (steps[k][0] === "you") n++; return n; }
+  function plain(html) { var d = document.createElement("div"); d.innerHTML = html; return d.textContent; }
+  function start() {
+    i = 0; l1.textContent = ""; l2.textContent = ""; n1.textContent = "0"; n2.textContent = "0"; next.disabled = false;
+    say.textContent = "Press Next step. Each press adds one step to both columns.";
+  }
+  next.addEventListener("click", function () {
+    if (i >= CHAT.length) return;
+    row(l1, CHAT[i]); row(l2, AGENT[i]); i++;
+    n1.textContent = count(CHAT); n2.textContent = count(AGENT);
+    var line = "Step " + i + ". Chatbot: " + (CHAT[i - 1][0] === "you" ? "you " : "it ") + plain(CHAT[i - 1][1]) +
+      ". Coding agent: " + (AGENT[i - 1][0] === "you" ? "you " : "it ") + plain(AGENT[i - 1][1]) + ".";
+    if (i >= CHAT.length) {
+      if (document.activeElement === next) reset.focus();
+      next.disabled = true;
+      line += " Done. With the chatbot you did 5 of the 7 steps: you ran the code and carried every error back. The coding agent ran, read and retried on its own; you only assigned the task and reviewed the result.";
+    }
+    say.textContent = line;
+  });
+  reset.addEventListener("click", start);
+  start();
+})();
+  </script>
+</div>
