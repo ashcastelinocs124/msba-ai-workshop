@@ -68,6 +68,7 @@ parts:
           - file: ch09-multi-agent-systems
           - file: ch09-choosing-a-coding-agent
           - file: ch09-working-with-coding-agents
+          - file: ch09-build-the-research-agent
   - caption: Part IV · Finance
     chapters:
       - file: ch10-markets-and-ai

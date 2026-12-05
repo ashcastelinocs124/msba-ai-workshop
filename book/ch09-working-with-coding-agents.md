@@ -1,7 +1,7 @@
 # 9.6 Working With a Coding Agent
 
 ```{raw} html
-<p class="wk-lede">When an agent writes the code, your job moves to both ends of the work: saying exactly what to build before it starts, and checking what it built before it ships. This page covers spec-driven development, a skills library that makes an agent work this way, six habits, and the session's live demo. The slides are on <a href="ch09-coding-agents.html#ch09-lecture">the chapter 9 page</a>.</p>
+<p class="wk-lede">When an agent writes the code, your job moves to both ends of the work: saying exactly what to build before it starts, and checking what it built before it ships. This page covers spec-driven development, a skills library that makes an agent work this way, six habits, and the session's live demo, which section 9.7 walks through step by step. The slides are on <a href="ch09-coding-agents.html#ch09-lecture">the chapter 9 page</a>.</p>
 ```
 
 ```{admonition} Learning objectives
@@ -99,10 +99,10 @@ Habit 5 is the one section 9.1.4 showed: special-casing Deere's numbers made the
 The session ended by building a finance research agent live, in OpenCode, with the model supplied by Illinois Lumen, the same service the Colab notebooks use. The design: one lead agent with a memory, and up to five research subagents. It came together in three steps:
 
 1. **Spec it.** The Superpowers brainstorming skill turned the idea into an approved design document.
-2. **Build it right.** The Context7 MCP server fed the agent current documentation for the libraries it used, so it didn't write code from stale memory.
-3. **Feed it data.** The OpenFinance MCP server gave the finished agent accounts to analyze.
+2. **Build it right.** The agent planned the work in small tasks and built them against the design. On the slides, the Context7 MCP server feeds it current documentation for the libraries it uses.
+3. **Feed it data.** Finance skills told the research subagents how an analyst works, and the OpenFinance MCP server gave the agent accounts to read.
 
-To try it yourself: OpenCode connects to any service that speaks the OpenAI format, which Lumen does (`https://lumen.ncsa.illinois.edu/v1`, model `glm-5.3-flash`, your key from [Setup](setup.md)). OpenCode changed its configuration format with version 2, so follow its [providers documentation](https://opencode.ai/docs/providers) for the version you install. One caution: OpenFinance connects to real bank accounts (read-only, through services such as Plaid). That is your personal financial data in front of an agent and a model provider, so use a test account, not your own.
+[Section 9.7](ch09-build-the-research-agent.md) walks through every step at your own computer, from installing OpenCode and the Lumen sign-in link to answering the brainstorming questions and picking up an unfinished build the next day.
 
 ## Further reading
 

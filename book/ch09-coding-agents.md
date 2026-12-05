@@ -19,6 +19,7 @@ Chapter 1's agent could only read: it looked up figures and wrote a memo. A codi
 - **[9.4 Multi-Agent Systems](ch09-multi-agent-systems.md).** Three patterns, how today's coding agents run teams, and the token bill. A second agent catches a wrong figure the first one wrote.
 - **[9.5 Benchmarks and Choosing a Coding Agent](ch09-choosing-a-coding-agent.md).** For reference: how coding agents are scored, why the scores need care, and how to pick one by the way you work.
 - **[9.6 Working With a Coding Agent](ch09-working-with-coding-agents.md).** Your job shifts from typing code to specifying and reviewing it: spec-driven development, the Superpowers skills, and six habits.
+- **[9.7 Build the Research Agent](ch09-build-the-research-agent.md).** The session's live demo, step by step: install OpenCode, connect it to Lumen with a sign-in link, add skills and an MCP server, then describe the agent and answer the questions until it is designed and built.
 
 The cells run on a scripted mock model against a small copy of the firm's memo code held in your browser tab. The tests really run, and nothing touches your computer or the network. One Colab notebook covers 9.2 to 9.4 against a real model on Lumen.
 
