@@ -27,11 +27,11 @@ Markets and AI, once planned for this session, is now [chapter 10](ch10-markets-
 (ch09-lecture)=
 ## Watch and read along
 
-The session 9 slides are linked below the video. The recording of the session itself will be added here. Until then, the instructor's video *Intro to Coding Agents* covers the loop, the harness and the sandbox in 9.1 and 9.2, and goes with the second deck.
+The session 9 recording is below, with both decks linked under it. For more on the loop, the harness and the sandbox (9.1 and 9.2), the instructor's earlier video [*Intro to Coding Agents*](https://youtu.be/D5-rEqr8ogk) goes with the second deck.
 
 ```{raw} html
 <figure class="wk-intro-video">
-  <iframe src="https://www.youtube.com/embed/D5-rEqr8ogk" title="Intro to Coding Agents" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-  <figcaption>Intro to Coding Agents · <a href="https://youtu.be/D5-rEqr8ogk">Open on YouTube</a> · <a href="https://github.com/ashcastelinocs124/Workshop-Slides/blob/main/AI/education/quantitative-analyst-course/workshop-9-coding-agents-multi-agent-systems.pdf">Session 9 slides (PDF)</a> · <a href="https://github.com/ashcastelinocs124/Workshop-Slides/blob/main/AI/education/personal-education/coding-agents-how-they-work.pdf">Coding Agents: How They Work slides (PDF)</a></figcaption>
+  <iframe src="https://www.youtube.com/embed/6pdjKFzR_zE?start=245" title="Session 9 · Coding Agents and Multi-Agent Systems" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <figcaption>Session 9 · Coding Agents and Multi-Agent Systems · <a href="https://youtu.be/6pdjKFzR_zE?t=245">Open on YouTube</a> · <a href="https://github.com/ashcastelinocs124/Workshop-Slides/blob/main/AI/education/quantitative-analyst-course/workshop-9-coding-agents-multi-agent-systems.pdf">Session 9 slides (PDF)</a> · <a href="https://github.com/ashcastelinocs124/Workshop-Slides/blob/main/AI/education/personal-education/coding-agents-how-they-work.pdf">Coding Agents: How They Work slides (PDF)</a></figcaption>
 </figure>
 ```
