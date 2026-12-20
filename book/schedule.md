@@ -38,7 +38,7 @@ No sessions on Oct 9, Nov 6, Nov 20, or Nov 27. Most sessions are in 3007 BIF; s
 (spring-2027)=
 ## Coming in spring 2027
 
-The workshop continues in the spring with ten Friday sessions on new topics. The chapters in this book cover the fall 2026 series; the spring topics are listed here so you can plan ahead. Times and rooms will be posted here before the first session.
+The workshop continues in the spring with nine Friday sessions on new topics. The chapters in this book cover the fall 2026 series; the spring topics are listed here so you can plan ahead. Times and rooms will be posted here before the first session.
 
 | Date | Topic |
 |---|---|
@@ -47,10 +47,10 @@ The workshop continues in the spring with ten Friday sessions on new topics. The
 | Fri, Feb 19, 2027 | Enterprise Knowledge and Ontologies |
 | Fri, Feb 26, 2027 | No workshop: Above and Beyond event |
 | Fri, Mar 5, 2027 | Forward Deployed Engineering I |
-| Fri, Mar 12, 2027 | Forward Deployed Engineering II |
+| Fri, Mar 12, 2027 | No workshop |
 | Fri, Mar 19, 2027 | No workshop: spring break |
-| Fri, Mar 26, 2027 | Agentic Workflows and MCP |
-| Fri, Apr 2, 2027 | Agent Evaluation and Simulation |
-| Fri, Apr 9, 2027 | Model Post-Training and Fine-Tuning |
-| Fri, Apr 16, 2027 | Reinforcement Learning and Decision Intelligence |
-| Fri, Apr 23, 2027 | AI for Financial Markets and Quantitative Research |
+| Fri, Mar 26, 2027 | Forward Deployed Engineering II |
+| Fri, Apr 2, 2027 | Agentic Workflows and MCP |
+| Fri, Apr 9, 2027 | Agent Evaluation and Simulation |
+| Fri, Apr 16, 2027 | Model Post-Training and Fine-Tuning |
+| Fri, Apr 23, 2027 | Reinforcement Learning and Decision Intelligence |
