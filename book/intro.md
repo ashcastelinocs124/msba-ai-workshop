@@ -1,7 +1,7 @@
 # AI, ML, and Financial Markets Workshop Series
 
 ```{raw} html
-<p class="wk-lede">An interactive textbook for the Gies MSBA workshop series on AI, machine learning, and financial markets. Eleven chapters in five parts. Every chapter has code you can run in the page, a visual explainer you can poke, a checkpoint quiz, and a Colab notebook for the real thing.</p>
+<p class="wk-lede">An interactive textbook for the Gies MSBA workshop series on AI, machine learning, and financial markets. Eleven chapters in five parts. Every chapter has code you can run in the page, a visual explainer you can poke, a checkpoint quiz, and a Colab notebook for the real thing. It covers the fall 2026 series; <a href="schedule.html#spring-2027">the spring 2027 sessions</a> start on Friday, February 5.</p>
 ```
 
 ## Start here: the seven-minute overview

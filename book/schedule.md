@@ -10,7 +10,7 @@
 - **If this pathway is not for you.** If the course does not interest you, reach out to Prof. Ashish, who can recommend a project or assignment you can do for extra credit instead.
 - **Questions.** Email Ashleyn at [ashleyn4@illinois.edu](mailto:ashleyn4@illinois.edu).
 
-## Schedule
+## Fall 2026 schedule
 
 | Session | Date | Time | Room | Part | Chapters |
 |---|---|---|---|---|---|
@@ -34,3 +34,23 @@ Chapter 0 (session 0), sessions 1 to 6 and session 9 are done; their recordings 
 Session 0, [How Large Language Models Work](ch00-how-llms-work.md), is self-paced: go through it on your own time before the workshop. It has no meeting, and you can start it now even if you have already attended a session. Before the next module (Part II, machine learning), work through [Foundations for ML](mlf-foundations.md) the same way: prices and returns, risk, benchmarks, financial and macro data, and the statistics the models use.
 
 No sessions on Oct 9, Nov 6, Nov 20, or Nov 27. Most sessions are in 3007 BIF; sessions 1 and 3 are not.
+
+(spring-2027)=
+## Coming in spring 2027
+
+The workshop continues in the spring with ten Friday sessions on new topics. The chapters in this book cover the fall 2026 series; the spring topics are listed here so you can plan ahead. Times and rooms will be posted here before the first session.
+
+| Date | Topic |
+|---|---|
+| Fri, Feb 5, 2027 | Modern AI Engineering |
+| Fri, Feb 12, 2027 | Reasoning Models and Inference |
+| Fri, Feb 19, 2027 | Enterprise Knowledge and Ontologies |
+| Fri, Feb 26, 2027 | No workshop: Above and Beyond event |
+| Fri, Mar 5, 2027 | Forward Deployed Engineering I |
+| Fri, Mar 12, 2027 | Forward Deployed Engineering II |
+| Fri, Mar 19, 2027 | No workshop: spring break |
+| Fri, Mar 26, 2027 | Agentic Workflows and MCP |
+| Fri, Apr 2, 2027 | Agent Evaluation and Simulation |
+| Fri, Apr 9, 2027 | Model Post-Training and Fine-Tuning |
+| Fri, Apr 16, 2027 | Reinforcement Learning and Decision Intelligence |
+| Fri, Apr 23, 2027 | AI for Financial Markets and Quantitative Research |
