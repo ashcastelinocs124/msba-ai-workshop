@@ -38,19 +38,16 @@ No sessions on Oct 9, Nov 6, Nov 20, or Nov 27. Most sessions are in 3007 BIF; s
 (spring-2027)=
 ## Coming in spring 2027
 
-The workshop continues in the spring with nine Friday sessions on new topics. The chapters in this book cover the fall 2026 series; the spring topics are listed here so you can plan ahead. Times and rooms will be posted here before the first session.
+The workshop continues in the spring with nine Friday sessions, from Feb 5 to Apr 23, 2027. There is no workshop on Feb 26 (the Above and Beyond event), Mar 12 or Mar 19 (spring break). The chapters in this book cover the fall 2026 series; the spring lectures are listed here so you can plan ahead. The date of each lecture, and times and rooms, will be posted here before the first session.
 
-| Date | Topic |
-|---|---|
-| Fri, Feb 5, 2027 | Modern AI Engineering |
-| Fri, Feb 12, 2027 | Reasoning Models and Inference |
-| Fri, Feb 19, 2027 | Enterprise Knowledge and Ontologies |
-| Fri, Feb 26, 2027 | No workshop: Above and Beyond event |
-| Fri, Mar 5, 2027 | Forward Deployed Engineering I |
-| Fri, Mar 12, 2027 | No workshop |
-| Fri, Mar 19, 2027 | No workshop: spring break |
-| Fri, Mar 26, 2027 | Forward Deployed Engineering II |
-| Fri, Apr 2, 2027 | Agentic Workflows and MCP |
-| Fri, Apr 9, 2027 | Agent Evaluation and Simulation |
-| Fri, Apr 16, 2027 | Model Post-Training and Fine-Tuning |
-| Fri, Apr 23, 2027 | Reinforcement Learning and Decision Intelligence |
+| Lecture | Topic | Key concepts |
+|---|---|---|
+| 1 | Advanced Agentic Systems | Dynamic delegation, persistent agents, recursive language models, adaptive reasoning |
+| 2 | Decision Models and Compound AI Systems | Model routing, intelligent tool selection, combining ML and LLMs |
+| 3 | Environment Engineering | Simulated businesses, synthetic users, verifiable tasks, interactive environments |
+| 4 | Supervised Fine-Tuning and Distillation | LoRA, teacher-student learning, synthetic data, trajectory generation |
+| 5 | Reinforcement Learning | GRPO, reward functions, rollouts, learning from experience |
+| 6 | Agentic Post-Training | Training for tool use, multi-turn conversations, persistence and domain specialization |
+| 7 | Forward Deployed Engineering I | Business discovery, workflow mapping, identifying AI opportunities |
+| 8 | Forward Deployed Engineering II | Enterprise solution design, integration, implementation and ROI |
+| 9 | AI Product Engineering | Feedback loops, experimentation, continuous improvement and product economics |
