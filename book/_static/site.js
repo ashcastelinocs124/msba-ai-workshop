@@ -115,3 +115,15 @@ document.addEventListener("DOMContentLoaded", () => {
     link.setAttribute("aria-current", "page");
   }
 });
+
+// The book's chapters are the fall 2026 series (the spring 2027 list is on the schedule page);
+// label that above Part I in the sidebar. ponytail: matched by caption text, so a renamed Part I caption drops the label.
+document.addEventListener("DOMContentLoaded", () => {
+  const cap = [...document.querySelectorAll(".bd-sidebar-primary p.caption")]
+    .find((p) => p.textContent.trim() === "Part I · Agents");
+  if (!cap || cap.previousElementSibling?.classList.contains("wk-term")) return;
+  const term = document.createElement("p");
+  term.className = "wk-term";
+  term.textContent = "Fall 2026";
+  cap.before(term);
+});

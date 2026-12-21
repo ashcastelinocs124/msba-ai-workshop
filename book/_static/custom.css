@@ -3,6 +3,8 @@
 html[data-theme="light"] { --pst-color-primary: var(--wk-navy); --pst-color-secondary: var(--wk-orange); --pst-color-link: var(--wk-navy); }
 h1, h2 { color: var(--wk-navy); letter-spacing: -0.02em; }
 .bd-sidebar-primary .caption-text { color: var(--wk-orange); font-family: ui-monospace, Menlo, monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.bd-sidebar-primary .wk-term { margin: 1.4rem 0 0; padding-top: 0.6rem; border-top: 2px solid currentColor; color: var(--pst-color-primary); font-weight: 700; font-size: 0.8rem; }
+.bd-sidebar-primary .wk-term + .caption { margin-top: 0.5rem; }
 .bd-sidebar-primary li.active > a { border-left: 3px solid var(--wk-orange); }
 .wk-lede { color: var(--wk-muted); font-size: 1.1rem; max-width: 42rem; }
 .wk-intro-video { margin: 0 0 1.5rem; }
